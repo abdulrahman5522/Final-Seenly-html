@@ -1,0 +1,1473 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0a0a0a" />
+<meta name="description" content="Seenly — Subscription marketing engineered for consistent growth. Performance ads, content systems, and premium design packaged into clear plans." />
+<title>Seenly — Make you known</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --accent: #d4f000;
+    --accent-2: #9aff3e;
+    --accent-ink: #0a0a0a;
+    --radius: 14px;
+    --radius-lg: 22px;
+    --shadow-lg: 0 25px 60px -20px rgba(0,0,0,0.6);
+  }
+  html[data-theme="dark"] {
+    --bg: #0a0a0a;
+    --bg-soft: #121212;
+    --bg-card: rgba(255,255,255,0.035);
+    --bg-card-hover: rgba(255,255,255,0.07);
+    --bg-elev: #161616;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.16);
+    --text: #f5f5f5;
+    --text-muted: #a1a1aa;
+    --text-dim: #71717a;
+    --glow-a: rgba(212,240,0,0.22);
+    --glow-b: rgba(180,80,255,0.18);
+    --chip-bg: rgba(255,255,255,0.04);
+    --nav-bg: rgba(15,15,15,0.55);
+    --grid-line: rgba(255,255,255,0.04);
+    --chart-grid: rgba(255,255,255,0.06);
+    --accent-text: #d4f000;
+    --accent-border: #d4f000;
+    --chart-line: #d4f000;
+    --chart-glow: rgba(212,240,0,0.45);
+    --delta-bg: rgba(212,240,0,0.12);
+  }
+  html[data-theme="light"] {
+    --bg: #f7f7f5;
+    --bg-soft: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f4f4f0;
+    --bg-elev: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.18);
+    --text: #0a0a0a;
+    --text-muted: #4b5563;
+    --text-dim: #6b7280;
+    --glow-a: rgba(212,240,0,0.22);
+    --glow-b: rgba(180,80,255,0.12);
+    --chip-bg: rgba(0,0,0,0.04);
+    --nav-bg: rgba(255,255,255,0.85);
+    --grid-line: rgba(0,0,0,0.04);
+    --chart-grid: rgba(0,0,0,0.05);
+    --shadow-lg: 0 25px 60px -20px rgba(0,0,0,0.1);
+    --accent-text: #687500;
+    --accent-border: #899b00;
+    --chart-line: #7c8c00;
+    --chart-glow: rgba(124,140,0,0.15);
+    --delta-bg: rgba(104,117,0,0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+    overflow-x: hidden;
+    transition: background-color .35s ease, color .35s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: 0; background: transparent; color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- decorative glows + grid ---------- */
+  .bg-glows { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .bg-glows::before, .bg-glows::after {
+    content: ""; position: absolute; border-radius: 50%; filter: blur(120px);
+    transition: background .35s ease;
+  }
+  .bg-glows::before { width: 600px; height: 600px; background: var(--glow-a); top: -200px; left: -200px; }
+  .bg-glows::after  { width: 700px; height: 700px; background: var(--glow-b); top: 300px; right: -250px; }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at top, #000 30%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at top, #000 30%, transparent 70%);
+  }
+
+  /* ---------- reveal animations ---------- */
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity .4s cubic-bezier(.2,.7,.2,1), transform .4s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .05s; }
+  .reveal.d2 { transition-delay: .10s; }
+  .reveal.d3 { transition-delay: .15s; }
+  .reveal.d4 { transition-delay: .20s; }
+  .reveal.d5 { transition-delay: .25s; }
+
+  /* ---------- nav ---------- */
+  .nav-wrap { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; }
+  .nav {
+    max-width: 1180px; margin: 0 auto; padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--nav-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: background-color .35s, border-color .35s;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; color: var(--accent-ink);
+  }
+  .brand-text { line-height: 1.1; }
+  .brand-text strong { font-weight: 700; font-size: 14px; display: block; }
+  .brand-text span { font-size: 12px; color: var(--text-muted); }
+
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a { font-size: 14px; color: var(--text-muted); transition: color .15s; }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .theme-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+    font-size: 13px; color: var(--text); background: var(--chip-bg);
+    transition: background .2s, border-color .2s;
+  }
+  .theme-toggle:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
+  .theme-toggle svg { width: 16px; height: 16px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 14px; font-size: 14px; font-weight: 600;
+    transition: transform .15s ease, background .2s, color .2s, border-color .2s, box-shadow .2s;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-ghost { border: 1px solid var(--border-strong); color: var(--text); background: var(--chip-bg); }
+  .btn-ghost:hover { background: var(--bg-card-hover); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 24px -8px rgba(212,240,0,0.5); }
+  .btn-primary:hover { background: var(--accent-2); box-shadow: 0 12px 30px -8px rgba(212,240,0,0.6); }
+  .btn-lg { padding: 13px 22px; font-size: 15px; border-radius: 16px; }
+
+  @media (max-width: 980px) { .nav-links { display: none; } }
+  @media (max-width: 640px) { .nav-actions .btn:first-of-type { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: 140px 0 80px; z-index: 1; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center;
+  }
+  @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 999px;
+    background: var(--chip-bg); border: 1px solid var(--border);
+    font-size: 13px; color: var(--text-muted);
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-text); box-shadow: 0 0 12px var(--accent-text); }
+  .hero h1 {
+    font-size: clamp(40px, 6.4vw, 78px);
+    line-height: 1.02; letter-spacing: -0.03em;
+    font-weight: 800; margin: 22px 0 22px;
+    max-width: 14ch;
+  }
+  .hero h1 .accent { color: var(--accent-text); }
+  .hero-lede { font-size: 18px; color: var(--text-muted); max-width: 52ch; margin: 0 0 28px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+  .hero-trust { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  @media (max-width: 520px) { .hero-trust { grid-template-columns: 1fr; } }
+  .trust-chip {
+    border-radius: 16px; border: 1px solid var(--border); background: var(--bg-card);
+    padding: 12px 14px; font-size: 13px; display: flex; align-items: center; gap: 10px;
+    color: var(--text); backdrop-filter: blur(20px);
+  }
+  .trust-chip .ico { color: var(--accent-text); display: inline-flex; }
+  .trust-chip .ico svg { width: 16px; height: 16px; }
+
+  /* ---------- HERO CHART ---------- */
+  .chart-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .chart-card::before {
+    content: ""; position: absolute; inset: -1px -1px auto auto; width: 140px; height: 140px;
+    background: radial-gradient(closest-side, var(--glow-a), transparent 70%);
+    pointer-events: none;
+  }
+  .chart-head { display: flex; justify-content: space-between; align-items: start; margin-bottom: 14px; position: relative; }
+  .chart-title { font-size: 13px; color: var(--text-muted); margin: 0 0 6px; }
+  .chart-value { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+  .chart-value .delta { font-size: 13px; color: var(--accent-text); margin-left: 8px; font-weight: 700; vertical-align: middle; padding: 3px 8px; background: var(--delta-bg); border-radius: 999px; }
+  .chart-legend { display: flex; gap: 12px; font-size: 12px; color: var(--text-muted); }
+  .chart-legend .l { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-legend .l::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--chart-line); }
+  .chart-legend .l.alt::before { background: rgba(180,80,255,0.7); }
+  .chart-svg { width: 100%; height: 200px; display: block; }
+  .chart-svg .grid line { stroke: var(--chart-grid); stroke-dasharray: 3 4; }
+  .chart-svg .area { fill: url(#chart-fill); }
+  .chart-svg .line { fill: none; stroke: var(--chart-line); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 4px 14px var(--chart-glow)); }
+  .chart-svg .line-alt { fill: none; stroke: rgba(180,80,255,0.85); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 5; }
+  .chart-svg .dot { fill: var(--chart-line); stroke: var(--bg); stroke-width: 2; }
+  .chart-svg .label { font-size: 10px; fill: var(--text-dim); }
+  .chart-foot { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 18px; }
+  .chart-stat { padding: 10px 12px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--border); }
+  .chart-stat .k { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; }
+  .chart-stat .v { font-size: 18px; font-weight: 700; }
+  .chart-stat .v small { font-size: 11px; color: var(--accent-text); margin-left: 4px; }
+
+  @keyframes drawPath { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
+  .reveal.in .chart-svg .line { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawPath 2.2s cubic-bezier(.4,.05,.2,1) .2s forwards; }
+  .reveal.in .chart-svg .line-alt { stroke-dasharray: 4 5, 1200; }
+  .reveal.in .chart-svg .dot { animation: pop .4s ease forwards; opacity: 0; }
+  .reveal.in .chart-svg .dot:nth-child(1) { animation-delay: .8s; }
+  .reveal.in .chart-svg .dot:nth-child(2) { animation-delay: 1.1s; }
+  .reveal.in .chart-svg .dot:nth-child(3) { animation-delay: 1.4s; }
+  .reveal.in .chart-svg .dot:nth-child(4) { animation-delay: 1.7s; }
+  .reveal.in .chart-svg .dot:nth-child(5) { animation-delay: 2.0s; }
+  .reveal.in .chart-svg .dot:nth-child(6) { animation-delay: 2.3s; }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.2); } 100% { opacity: 1; transform: scale(1); } }
+
+  /* ---------- promise + stats ---------- */
+  .section-block { margin-top: 60px; }
+  .promise {
+    padding: 26px; border-radius: var(--radius-lg);
+    background: var(--bg-card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    backdrop-filter: blur(16px);
+  }
+  .promise .kicker { font-size: 13px; color: var(--text-muted); margin: 0 0 6px; }
+  .promise h3 { font-size: clamp(20px, 3vw, 28px); margin: 0; line-height: 1.2; letter-spacing: -0.02em; max-width: 22ch; }
+  .banner {
+    display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 16px;
+    padding: 22px; border-radius: var(--radius-lg);
+    background: var(--bg-card); border: 1px solid var(--border);
+    margin-top: 18px; backdrop-filter: blur(16px);
+  }
+  .banner .lead { font-size: 14px; color: var(--text-muted); }
+  .banner .lead strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
+  .stat .v { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .stat .l { font-size: 13px; color: var(--text-muted); }
+  @media (max-width: 760px) { .banner { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- section ---------- */
+  .section { padding: 90px 0; position: relative; z-index: 1; }
+  .section-eyebrow { font-size: 12px; color: var(--accent-text); text-transform: uppercase; letter-spacing: .14em; font-weight: 700; }
+  .section h2 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.08; margin: 14px 0 14px; font-weight: 800; letter-spacing: -0.03em; }
+  .section .section-lede { color: var(--text-muted); font-size: 17px; max-width: 60ch; margin: 0 0 38px; }
+
+  /* ---------- SERVICES CAROUSEL ---------- */
+  .carousel-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 24px; gap: 20px; flex-wrap: wrap; }
+  .car-controls { display: flex; gap: 8px; }
+  .car-btn {
+    width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border-strong);
+    background: var(--bg-card); color: var(--text);
+    display: grid; place-items: center; transition: background .2s, border-color .2s, transform .15s;
+  }
+  .car-btn:hover { background: var(--bg-card-hover); border-color: var(--accent-text); color: var(--accent-text); }
+  .car-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .car-btn svg { width: 18px; height: 18px; }
+  .car-viewport {
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    -ms-overflow-style: none; scrollbar-width: none;
+    margin: 0 -20px; padding: 6px 20px 18px;
+  }
+  .car-viewport::-webkit-scrollbar { display: none; }
+  .car-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(290px, 320px); gap: 16px; }
+  .service {
+    padding: 22px; border-radius: var(--radius);
+    background: var(--bg-card); border: 1px solid var(--border);
+    transition: background .25s, transform .25s, border-color .25s;
+    scroll-snap-align: start;
+    display: flex; flex-direction: column;
+  }
+  .service:hover { background: var(--bg-card-hover); transform: translateY(-3px); border-color: var(--border-strong); }
+  .service .icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--chip-bg); color: var(--accent-text);
+    display: grid; place-items: center; margin-bottom: 16px;
+    border: 1px solid var(--border-strong);
+  }
+  .service .icon svg { width: 22px; height: 22px; }
+  .service .badge {
+    display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--accent-text); margin-bottom: 6px;
+  }
+  .service h3 { font-size: 18px; margin: 4px 0 8px; letter-spacing: -0.01em; }
+  .service p { color: var(--text-muted); font-size: 14px; margin: 0 0 16px; flex: 1; }
+  .service .link { font-size: 13px; color: var(--text); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; transition: color .2s; border: none; background: none; cursor: pointer; font-family: inherit; padding: 0; }
+  .service .link svg { width: 14px; height: 14px; }
+  .service .link:hover { color: var(--accent-text); }
+  .plan ul li .check-sm svg { width: 11px; height: 11px; }
+  .promise svg { width: 14px; height: 14px; }
+  .addon-card .val small, .plan .price small { font-weight: 500; }
+  .car-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; flex-wrap: wrap; gap: 14px; }
+  .car-foot .hint { font-size: 13px; color: var(--text-muted); }
+  .car-dots { display: flex; gap: 6px; }
+  .car-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); transition: background .2s, width .2s; }
+  .car-dots span.active { background: var(--accent-text); width: 22px; border-radius: 4px; }
+
+  /* ---------- service card entrance stagger ---------- */
+  @keyframes cardSlideUp {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0)   scale(1); }
+  }
+  .car-track.animated .service {
+    animation: cardSlideUp .45s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .car-track.animated .service:nth-child(1) { animation-delay: .00s; }
+  .car-track.animated .service:nth-child(2) { animation-delay: .07s; }
+  .car-track.animated .service:nth-child(3) { animation-delay: .14s; }
+  .car-track.animated .service:nth-child(4) { animation-delay: .21s; }
+  .car-track.animated .service:nth-child(5) { animation-delay: .28s; }
+  .car-track.animated .service:nth-child(6) { animation-delay: .35s; }
+  .car-track.animated .service:nth-child(7) { animation-delay: .42s; }
+  .car-track.animated .service:nth-child(8) { animation-delay: .49s; }
+  .car-track.animated .service:nth-child(9) { animation-delay: .56s; }
+  .car-track.animated .service:nth-child(10) { animation-delay: .63s; }
+  .car-track.animated .service:nth-child(11) { animation-delay: .70s; }
+
+  /* ---------- service modal (bottom sheet) ---------- */
+  .svc-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0); backdrop-filter: blur(0px);
+    transition: background .35s ease, backdrop-filter .35s ease;
+    pointer-events: none;
+  }
+  .svc-overlay.open {
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+    pointer-events: all;
+  }
+  .svc-sheet {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 201;
+    background: var(--bg-elev); border-top: 1px solid var(--border-strong);
+    border-radius: 24px 24px 0 0;
+    padding: 0;
+    max-height: 90vh; overflow: hidden;
+    transform: translateY(100%);
+    transition: transform .42s cubic-bezier(.22,.68,0,1.2);
+    display: flex; flex-direction: column;
+  }
+  .svc-sheet.open { transform: translateY(0); }
+  .svc-sheet-handle {
+    width: 40px; height: 4px; border-radius: 99px;
+    background: var(--border-strong); margin: 14px auto 0;
+    flex-shrink: 0;
+  }
+  .svc-sheet-inner {
+    padding: 20px 28px 32px; overflow-y: auto;
+    -ms-overflow-style: none; scrollbar-width: none;
+  }
+  .svc-sheet-inner::-webkit-scrollbar { display: none; }
+  .svc-sheet-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 16px; margin-bottom: 20px;
+  }
+  .svc-sheet-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--chip-bg); color: var(--accent-text);
+    display: grid; place-items: center; flex-shrink: 0;
+    border: 1px solid var(--border-strong);
+  }
+  .svc-sheet-icon svg { width: 24px; height: 24px; }
+  .svc-sheet-close {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--chip-bg); border: 1px solid var(--border);
+    display: grid; place-items: center; cursor: pointer;
+    color: var(--text-muted); transition: background .2s, color .2s;
+    flex-shrink: 0;
+  }
+  .svc-sheet-close:hover { background: var(--bg-card-hover); color: var(--text); }
+  .svc-sheet-close svg { width: 18px; height: 18px; }
+  .svc-sheet h2 { font-size: clamp(20px, 4vw, 26px); margin: 0 0 6px; letter-spacing: -0.02em; }
+  .svc-sheet .sheet-desc { color: var(--text-muted); font-size: 15px; margin: 0 0 22px; line-height: 1.6; }
+  .svc-sheet-perks {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 20px; margin-bottom: 22px;
+  }
+  .svc-sheet-perks .perks-label {
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--text-muted); margin-bottom: 12px;
+  }
+  .svc-sheet-perks ul {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .svc-sheet-perks ul li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--text);
+  }
+  .svc-sheet-perks ul li::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent-text); flex-shrink: 0;
+    box-shadow: 0 0 8px var(--accent-text);
+  }
+  .svc-wa-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 16px 24px; border-radius: 14px;
+    background: var(--accent); color: var(--accent-ink);
+    font-size: 15px; font-weight: 700; border: none; cursor: pointer;
+    font-family: inherit; transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 8px 28px -8px rgba(212,240,0,0.5);
+  }
+  .svc-wa-btn:hover { background: var(--accent-2); transform: translateY(-1px); box-shadow: 0 12px 32px -8px rgba(212,240,0,0.65); }
+  .svc-wa-btn svg { width: 18px; height: 18px; }
+
+  /* ---------- pricing ---------- */
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  @media (max-width: 900px) { .pricing { grid-template-columns: 1fr; } }
+  .plan {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 28px; display: flex; flex-direction: column; gap: 18px; position: relative;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    backdrop-filter: blur(16px);
+  }
+  .plan:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+  .plan.popular { border-color: var(--accent-border); box-shadow: 0 0 0 3px var(--glow-a), 0 30px 60px -30px rgba(0,0,0,0.3); }
+  .plan .ribbon {
+    position: absolute; top: -12px; right: 22px;
+    background: var(--accent); color: var(--accent-ink); padding: 5px 12px;
+    border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .04em;
+  }
+  .plan h3 { font-size: 18px; margin: 0; }
+  .plan .price { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; }
+  .plan .price small { font-size: 14px; font-weight: 500; color: var(--text-muted); }
+  .plan .desc { color: var(--text-muted); font-size: 14px; margin: 0; }
+  .plan ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .plan ul li { display: flex; gap: 10px; font-size: 14px; color: var(--text); }
+  .plan ul li .check-sm {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--chip-bg); color: var(--accent-text);
+    display: grid; place-items: center; font-size: 11px; font-weight: 800; flex: 0 0 18px;
+  }
+  .plan .btn { justify-content: center; width: 100%; }
+
+  /* ---------- addons ---------- */
+  .addons {
+    margin-top: 36px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 28px; backdrop-filter: blur(16px);
+  }
+  .addons h3 { margin: 0 0 6px; font-size: 20px; }
+  .addons p.sub { color: var(--text-muted); margin: 0 0 22px; font-size: 14px; }
+  .addons-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; align-items: stretch; }
+  @media (max-width: 780px) { .addons-grid { grid-template-columns: 1fr; } }
+  .addon-card { padding: 18px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-soft); }
+  .addon-card .label { font-size: 12px; color: var(--text-muted); }
+  .addon-card .val { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .addon-card .val small { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+  .addon-card .meta { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+
+  .addon-tile {
+    padding: 18px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-soft);
+    text-align: left; width: 100%; transition: transform .2s, border-color .2s, background-color .2s;
+    cursor: pointer; font-family: inherit; color: inherit;
+  }
+  .addon-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    background: var(--bg-card-hover);
+  }
+  .addon-tile.addon-tile--on {
+    border-color: var(--accent-border);
+    background: rgba(212,240,0,0.08);
+  }
+  html[data-theme="light"] .addon-tile.addon-tile--on {
+    background: rgba(104,117,0,0.08);
+  }
+  .addon-tile .label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+  .addon-tile .val { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .addon-tile .meta { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+
+  /* ---------- steps ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+  .step { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px; backdrop-filter: blur(16px); transition: transform .25s, border-color .25s; }
+  .step:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+  .step .num {
+    width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: var(--accent-ink);
+    display: grid; place-items: center; font-weight: 800; margin-bottom: 14px;
+  }
+  .step h3 { margin: 0 0 8px; font-size: 18px; }
+  .step p { margin: 0; color: var(--text-muted); font-size: 14px; }
+
+  /* ---------- portfolio (carousel too) ---------- */
+  .work-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 320px); gap: 16px; }
+  .work-card {
+    border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+    background: var(--bg-card); transition: transform .25s, border-color .25s;
+    scroll-snap-align: start;
+  }
+  .work-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+  .work-art {
+    aspect-ratio: 4/3; display: grid; place-items: center;
+    font-size: 13px; color: rgba(255,255,255,0.65); position: relative;
+  }
+  .work-art.a { background: linear-gradient(135deg, #1a1a1a, #2b2b00); }
+  .work-art.b { background: linear-gradient(135deg, #1e0b2b, #2b0b22); }
+  .work-art.c { background: linear-gradient(135deg, #0b2a2b, #0b1c2b); }
+  .work-art.d { background: linear-gradient(135deg, #2b1c0b, #2b0b1c); }
+  .work-art.e { background: linear-gradient(135deg, #0b2b1a, #1a2b0b); }
+  .work-art.f { background: linear-gradient(135deg, #2b220b, #1c0b2b); }
+  html[data-theme="light"] .work-art { color: rgba(0,0,0,0.55); }
+  html[data-theme="light"] .work-art.a { background: linear-gradient(135deg, #f4f4cc, #fff3a8); }
+  html[data-theme="light"] .work-art.b { background: linear-gradient(135deg, #f4d8ff, #ffd8e8); }
+  html[data-theme="light"] .work-art.c { background: linear-gradient(135deg, #c8eef0, #d4e5ff); }
+  html[data-theme="light"] .work-art.d { background: linear-gradient(135deg, #ffe6cc, #ffd6dc); }
+  html[data-theme="light"] .work-art.e { background: linear-gradient(135deg, #d4f0d8, #e4f0c8); }
+  html[data-theme="light"] .work-art.f { background: linear-gradient(135deg, #f0e6c8, #dcd4f0); }
+  .work-art .tag {
+    position: absolute; top: 14px; left: 14px;
+    font-size: 11px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(0,0,0,0.55); color: #fff; backdrop-filter: blur(6px);
+  }
+  .work-body { padding: 16px 18px; }
+  .work-body h3 { margin: 0 0 4px; font-size: 16px; }
+  .work-body p { margin: 0; color: var(--text-muted); font-size: 13px; }
+
+  /* ---------- marquee / ticker ---------- */
+  .marquee-wrap {
+    overflow: hidden; position: relative;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+  .marquee-track {
+    display: flex; gap: 14px; width: max-content;
+    will-change: transform;
+  }
+  @keyframes marqueeLeft {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .marquee-track { animation: marqueeLeft var(--marquee-dur, 30s) linear infinite; }
+  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+  /* logos marquee */
+  .logos-marquee { margin-bottom: 36px; }
+  .logos-marquee .marquee-track { gap: 12px; }
+  .logo-chip {
+    text-align: center; padding: 10px 20px; font-size: 13px; font-weight: 600; color: var(--text-muted);
+    border: 1px solid var(--border-strong); border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    background: var(--bg-card); flex-shrink: 0;
+  }
+  .logo-chip::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent-text); flex-shrink: 0;
+  }
+
+  /* testimonials marquee */
+  .testimonials-marquee .marquee-track { gap: 16px; align-items: stretch; }
+  .quote {
+    padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card);
+    backdrop-filter: blur(16px); transition: transform .25s, border-color .25s;
+    width: 340px; flex-shrink: 0;
+  }
+  .quote:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+  .quote p { font-size: 15px; margin: 0 0 14px; line-height: 1.6; }
+  .quote .by { font-size: 13px; color: var(--text-muted); }
+
+  /* ---------- faq ---------- */
+  .faq { display: flex; flex-direction: column; gap: 10px; max-width: 820px; }
+  .faq details {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 22px; backdrop-filter: blur(16px); transition: background .2s, border-color .2s;
+  }
+  .faq details:hover { border-color: var(--border-strong); }
+  .faq details[open] { background: var(--bg-card-hover); }
+  .faq summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    font-weight: 600; font-size: 15px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 24px; color: var(--text-muted); transition: transform .25s; font-weight: 300; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq .answer { color: var(--text-muted); font-size: 14px; margin-top: 12px; line-height: 1.6; }
+
+  /* ---------- final cta ---------- */
+  .cta {
+    text-align: center; padding: 64px 28px; border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--bg-card), rgba(212,240,0,0.04));
+    border: 1px solid var(--border-strong); position: relative; overflow: hidden;
+    backdrop-filter: blur(20px);
+  }
+  .cta::before {
+    content: ""; position: absolute; inset: -50% -10% auto auto; width: 70%; height: 200%;
+    background: radial-gradient(closest-side, var(--glow-a), transparent 70%);
+    pointer-events: none;
+  }
+  .cta .section-eyebrow { display: block; }
+  .cta h2 { margin: 10px auto 18px; max-width: 18ch; }
+  .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; margin-top: 12px; }
+
+  /* ---------- footer ---------- */
+  footer { margin-top: 80px; padding: 50px 0 36px; border-top: 1px solid var(--border); position: relative; z-index: 1; }
+  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
+  @media (max-width: 780px) { .foot { grid-template-columns: 1fr; } }
+  .foot p { color: var(--text-muted); font-size: 14px; max-width: 42ch; }
+  .foot h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 12px; color: var(--text-muted); }
+  .foot ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .foot ul a { color: var(--text-muted); transition: color .2s; }
+  .foot ul a:hover { color: var(--text); }
+  .foot .wa { font-size: 14px; }
+  .foot .wa strong { font-weight: 600; }
+  .copy { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 13px; }
+
+  .arrow-icon { transition: transform .2s; }
+  .btn:hover .arrow-icon { transform: translateX(3px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+    * { animation: none !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-glows" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- ====== Reusable icon defs ====== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chev-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chev-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-trending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+    <symbol id="i-twitter" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-bar-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============== NAV ============== -->
+<div class="nav-wrap">
+  <nav class="nav container" aria-label="Primary">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <div class="brand-text"><strong>Seenly</strong><span>Make you known</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg id="themeIcon"><use href="#i-sun"/></svg>
+        <span id="themeLabel">Light</span>
+      </button>
+      <a href="#pricing" class="btn btn-ghost">View Plans <svg class="arrow-icon"><use href="#i-arrow-right"/></svg></a>
+      <a href="#cta" class="btn btn-primary"><svg><use href="#i-msg"/></svg> Free Consultation</a>
+    </div>
+  </nav>
+</div>
+
+<!-- ============== HERO ============== -->
+<header class="hero container">
+  <div class="hero-grid">
+    <div>
+      <span class="pill reveal"><span class="dot"></span> Subscription marketing, engineered for consistent growth</span>
+      <h1 class="reveal d1">Turn Attention <span class="accent">Into Leads.</span></h1>
+      <p class="hero-lede reveal d2">We help brands grow with performance ads, social media content, and clear subscription pricing.</p>
+      <div class="hero-actions reveal d3">
+        <a href="#pricing" class="btn btn-primary btn-lg">View Plans <svg class="arrow-icon"><use href="#i-arrow-right"/></svg></a>
+        <a href="#cta" class="btn btn-ghost btn-lg"><svg><use href="#i-msg"/></svg> Get Free Consultation</a>
+      </div>
+      <div class="hero-trust reveal d4">
+        <div class="trust-chip"><span class="ico"><svg><use href="#i-check"/></svg></span> Transparent pricing</div>
+        <div class="trust-chip"><span class="ico"><svg><use href="#i-check"/></svg></span> Weekly delivery</div>
+        <div class="trust-chip"><span class="ico"><svg><use href="#i-check"/></svg></span> Performance reporting</div>
+      </div>
+    </div>
+
+    <!-- Hero chart card -->
+    <div class="chart-card reveal d2">
+      <div class="chart-head">
+        <div>
+          <p class="chart-title">Monthly lead growth</p>
+          <div class="chart-value">+247% <span class="delta">▲ 38% MoM</span></div>
+        </div>
+        <div class="chart-legend">
+          <span class="l">Leads</span>
+          <span class="l alt">Reach</span>
+        </div>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 460 200" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#d4f000" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#d4f000" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g class="grid">
+          <line x1="0" y1="40"  x2="460" y2="40"/>
+          <line x1="0" y1="80"  x2="460" y2="80"/>
+          <line x1="0" y1="120" x2="460" y2="120"/>
+          <line x1="0" y1="160" x2="460" y2="160"/>
+        </g>
+        <!-- area + main line -->
+        <path class="area" d="M10,160 L90,135 L170,118 L250,92 L330,68 L420,30 L420,190 L10,190 Z"/>
+        <path class="line" d="M10,160 L90,135 L170,118 L250,92 L330,68 L420,30"/>
+        <!-- secondary trend (reach) -->
+        <path class="line-alt" d="M10,170 L90,158 L170,148 L250,130 L330,108 L420,82"/>
+        <!-- dots -->
+        <circle class="dot" cx="10"  cy="160" r="4"/>
+        <circle class="dot" cx="90"  cy="135" r="4"/>
+        <circle class="dot" cx="170" cy="118" r="4"/>
+        <circle class="dot" cx="250" cy="92"  r="4"/>
+        <circle class="dot" cx="330" cy="68"  r="4"/>
+        <circle class="dot" cx="420" cy="30"  r="5"/>
+        <!-- x labels -->
+        <text class="label" x="10"  y="195">Wk 1</text>
+        <text class="label" x="90"  y="195">Wk 2</text>
+        <text class="label" x="170" y="195">Wk 3</text>
+        <text class="label" x="250" y="195">Wk 4</text>
+        <text class="label" x="330" y="195">Wk 5</text>
+        <text class="label" x="400" y="195">Wk 6</text>
+      </svg>
+      <div class="chart-foot">
+        <div class="chart-stat"><div class="k">CTR</div><div class="v">4.8% <small>+1.2</small></div></div>
+        <div class="chart-stat"><div class="k">CPL</div><div class="v">₹62 <small>-18%</small></div></div>
+        <div class="chart-stat"><div class="k">ROAS</div><div class="v">5.4× <small>+0.9</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="promise reveal">
+      <div>
+        <p class="kicker">A simple promise</p>
+        <h3>If it doesn't look premium, it doesn't ship.</h3>
+      </div>
+      <a href="#cta" class="btn btn-ghost">Get a quick audit <svg><use href="#i-chev-down"/></svg></a>
+    </div>
+
+    <div class="banner reveal d1">
+      <div class="lead">
+        <strong>Your outsourced growth engine.</strong>
+        Your growth partner — focused on ROI, not just reach.
+      </div>
+      <div class="stat"><div class="v">48h</div><div class="l">Launch</div></div>
+      <div class="stat"><div class="v">Weekly</div><div class="l">Reporting</div></div>
+      <div class="stat"><div class="v">High</div><div class="l">Clarity</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============== SERVICES (CAROUSEL) ============== -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">Services</span>
+      <h2>Everything you need to look sharp — and convert.</h2>
+      <p class="section-lede">A subscription system that covers content, design, and ads so you can scale without hiring a full in-house team.</p>
+    </div>
+
+    <div class="carousel-head reveal d1">
+      <div class="car-controls">
+        <button class="car-btn" id="svcPrev" aria-label="Previous services"><svg><use href="#i-chev-left"/></svg></button>
+        <button class="car-btn" id="svcNext" aria-label="Next services"><svg><use href="#i-chev-right"/></svg></button>
+      </div>
+    </div>
+
+    <div class="car-viewport reveal d2" id="svcViewport">
+      <div class="car-track" id="svcTrack">
+        <article class="service" data-svc="lead-gen"><div class="icon"><svg><use href="#i-target"/></svg></div><span class="badge">Included</span><h3>Lead Generation Ads</h3><p>High-intent campaigns tuned for measurable inquiries — not vanity clicks.</p><button class="link svc-how-btn" data-svc="lead-gen">See how it works <svg><use href="#i-arrow-right"/></svg></button></article>
+        <article class="service" data-svc="brand-visibility"><div class="icon"><svg><use href="#i-megaphone"/></svg></div><span class="badge">Included</span><h3>Brand Visibility Campaigns</h3><p>Build recall with always-on creative + consistent placement strategies.</p><button class="link svc-how-btn" data-svc="brand-visibility">See how it works <svg><use href="#i-arrow-right"/></svg></button></article>
+        <article class="service" data-svc="social-content"><div class="icon"><svg><use href="#i-calendar"/></svg></div><span class="badge">Included</span><h3>Social Media Content &amp; Posting</h3><p>Weekly content systems that look premium and publish on schedule.</p><button class="link svc-how-btn" data-svc="social-content">See how it works <svg><use href="#i-arrow-right"/></svg></button></article>
+        <article class="service" data-svc="poster-design"><div class="icon"><svg><use href="#i-image"/></svg></div><span class="badge">Included</span><h3>Poster &amp; Brochure Design</h3><p>Print-ready designs engineered for clarity, trust, and conversion.</p><button class="link svc-how-btn" data-svc="poster-design">See how it works <svg><use href="#i-arrow-right"/></svg></button></article>
+        <article class="service" data-svc="smm"><div class="icon"><svg><use href="#i-trending"/></svg></div><span class="badge">Included</span><h3>Social Media Marketing</h3><p>Data-driven strategy to grow visibility, leads, and local trust.</p><button class="link svc-how-btn" data-svc="smm">See how it works <svg><use href="#i-arrow-right"/></svg></button></article>
+        <article class="service" data-svc="facebook"><div class="icon"><svg><use href="#i-facebook"/></svg></div><span class="badge">Included</span><h3>Facebook Advertising</h3><p>Targeted ads using location + interest signals to drive real inquiries.</p><button class="link svc-how-btn" data-svc="facebook">See how it works <svg><use href="#i-arrow-right"/></svg></button></article>
+        <article class="service" data-svc="instagram"><div class="icon"><svg><use href="#i-instagram"/></svg></div><span class="badge">Included</span><h3>Instagram Marketing</h3><p>Reels-first content + performance campaigns that turn followers into customers.</p><button class="link svc-how-btn" data-svc="instagram">See how it works <svg><use href="#i-arrow-right"/></svg></button></article>
+        <article class="service" data-svc="linkedin"><div class="icon"><svg><use href="#i-linkedin"/></svg></div><span class="badge">Included</span><h3>LinkedIn Marketing</h3><p>B2B positioning, profile optimization, and content to reach decision makers.</p><button class="link svc-how-btn" data-svc="linkedin">See how it works <svg><use href="#i-arrow-right"/></svg></button></article>
+        <article class="service" data-svc="youtube"><div class="icon"><svg><use href="#i-youtube"/></svg></div><span class="badge">Included</span><h3>YouTube Marketing</h3><p>YouTube SEO + ads aligned with the algorithm to grow traffic and awareness.</p><button class="link svc-how-btn" data-svc="youtube">See how it works <svg><use href="#i-arrow-right"/></svg></button></article>
+        <article class="service" data-svc="twitter"><div class="icon"><svg><use href="#i-twitter"/></svg></div><span class="badge">Included</span><h3>X (Twitter) Marketing</h3><p>Real-time content and campaigns to build presence and community.</p><button class="link svc-how-btn" data-svc="twitter">See how it works <svg><use href="#i-arrow-right"/></svg></button></article>
+        <article class="service" data-svc="gmb"><div class="icon"><svg><use href="#i-map-pin"/></svg></div><span class="badge">Included</span><h3>Google Business Profile (GMB)</h3><p>Local SEO: optimize your profile, reviews, and updates to win nearby searches.</p><button class="link svc-how-btn" data-svc="gmb">See how it works <svg><use href="#i-arrow-right"/></svg></button></article>
+      </div>
+    </div>
+
+    <div class="car-foot reveal d3">
+      <span class="hint">Auto-slides and pauses on hover. Swipe on mobile.</span>
+      <div class="car-dots" id="svcDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PRICING ============== -->
+<section id="pricing" class="section">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">Pricing</span>
+      <h2>Clear monthly pricing. No awkward surprises.</h2>
+      <p class="section-lede">Pick a plan, get consistent delivery, and track results. Ad spend is not included.</p>
+    </div>
+
+    <div class="pricing">
+      <div class="plan reveal d1" id="plan-starter">
+        <h3>Starter</h3>
+        <div class="price">₹15,000 <small>/ month</small></div>
+        <p class="desc">Best for local &amp; early-stage brands</p>
+        <ul>
+          <li><span class="check-sm"><svg width="11" height="11"><use href="#i-check"/></svg></span> Weekly 1 social media post</li>
+          <li><span class="check-sm"><svg width="11" height="11"><use href="#i-check"/></svg></span> Basic ad campaign setup</li>
+          <li><span class="check-sm"><svg width="11" height="11"><use href="#i-check"/></svg></span> Lead tracking &amp; monthly report</li>
+        </ul>
+        <button type="button" class="btn btn-ghost select-plan" data-plan="starter" data-price="15000">Choose Starter <svg class="arrow-icon"><use href="#i-arrow-right"/></svg></button>
+      </div>
+
+      <div class="plan popular reveal d2" id="plan-growth">
+        <span class="ribbon">Most Popular</span>
+        <h3>Growth</h3>
+        <div class="price">₹30,000 <small>/ month</small></div>
+        <p class="desc">Better reach &amp; conversions</p>
+        <ul>
+          <li><span class="check-sm"><svg width="11" height="11"><use href="#i-check"/></svg></span> Weekly 3 posts (graphics / carousel)</li>
+          <li><span class="check-sm"><svg width="11" height="11"><use href="#i-check"/></svg></span> Lead generation ads + optimization</li>
+          <li><span class="check-sm"><svg width="11" height="11"><use href="#i-check"/></svg></span> Bi-weekly reports</li>
+        </ul>
+        <button type="button" class="btn btn-primary select-plan" data-plan="growth" data-price="30000">Choose Growth <svg class="arrow-icon"><use href="#i-arrow-right"/></svg></button>
+      </div>
+
+      <div class="plan reveal d3" id="plan-premium">
+        <h3>Premium</h3>
+        <div class="price">₹50,000 <small>/ month</small></div>
+        <p class="desc">Priority support for faster iteration</p>
+        <ul>
+          <li><span class="check-sm"><svg width="11" height="11"><use href="#i-check"/></svg></span> Weekly 5 posts (graphics + reels)</li>
+          <li><span class="check-sm"><svg width="11" height="11"><use href="#i-check"/></svg></span> Advanced ad strategy &amp; optimization</li>
+          <li><span class="check-sm"><svg width="11" height="11"><use href="#i-check"/></svg></span> Weekly performance reports</li>
+          <li><span class="check-sm"><svg width="11" height="11"><use href="#i-check"/></svg></span> Priority support</li>
+        </ul>
+        <button type="button" class="btn btn-ghost select-plan" data-plan="premium" data-price="50000">Choose Premium <svg class="arrow-icon"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </div>
+
+    <div class="addons reveal d4">
+      <h3>Add-ons</h3>
+      <p class="sub">Optional extras you can toggle on. Poster/brochure is charged per design. Extra posts adjust your monthly plan. Note: Ad spend is not included.</p>
+      <div class="addons-grid">
+        <div class="addon-card" id="estimateCard">
+          <div class="label">Estimated monthly</div>
+          <div class="val" id="estimateVal">₹30,000 <small>/ month</small></div>
+          <div class="meta" id="estimateMeta">Poster/brochure: Optional</div>
+        </div>
+        <button class="addon-tile" id="addonPoster" type="button">
+          <div class="label">Poster / Brochure Design</div>
+          <div class="val">₹250 <small>per design</small></div>
+          <div class="meta">Clean, high-trust visuals for ads, print, and storefronts.</div>
+        </button>
+        <button class="addon-tile" id="addonPosts" type="button">
+          <div class="label">Extra posts</div>
+          <div class="val">+ ₹2,000 <small>/ month</small></div>
+          <div class="meta">Add more content volume without expanding your team.</div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== HOW IT WORKS ============== -->
+<section id="how" class="section">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">How it works</span>
+      <h2>A simple system that keeps momentum.</h2>
+      <p class="section-lede">No one-off campaigns. Just consistent, optimized execution — every week.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal d1"><div class="num">1</div><h3>Choose a plan</h3><p>Pick the subscription that matches your growth target and speed.</p></div>
+      <div class="step reveal d2"><div class="num">2</div><h3>We create &amp; launch</h3><p>We design, write, and deploy campaigns with tight feedback loops.</p></div>
+      <div class="step reveal d3"><div class="num">3</div><h3>You get leads &amp; visibility</h3><p>Track results with clear reporting and ongoing optimization.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== WORK ============== -->
+<section id="work" class="section">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">Work</span>
+      <h2>Previous work that looks premium — and sells.</h2>
+      <p class="section-lede">A quick peek at posters &amp; flyers. Download the sample portfolio deck (replace with your real PDF anytime).</p>
+      <a href="#" class="btn btn-ghost" id="downloadPortfolio" style="margin-bottom:30px;"><svg><use href="#i-download"/></svg> Download Portfolio</a>
+    </div>
+
+    <div class="carousel-head reveal d1">
+      <div class="car-controls">
+        <button class="car-btn" id="workPrev" aria-label="Previous"><svg><use href="#i-chev-left"/></svg></button>
+        <button class="car-btn" id="workNext" aria-label="Next"><svg><use href="#i-chev-right"/></svg></button>
+      </div>
+    </div>
+
+    <div class="car-viewport reveal d2" id="workViewport">
+      <div class="work-track" id="workTrack">
+        <article class="work-card"><div class="work-art a"><span class="tag">Poster</span>Offer Poster</div><div class="work-body"><h3>Offer Poster</h3><p>High-contrast offer layout, mobile-readable.</p></div></article>
+        <article class="work-card"><div class="work-art b"><span class="tag">Flyer</span>Restaurant Festival</div><div class="work-body"><h3>Restaurant Festival Flyer</h3><p>Menu-first hierarchy + QR CTA.</p></div></article>
+        <article class="work-card"><div class="work-art c"><span class="tag">Poster</span>Brand Launch</div><div class="work-body"><h3>Local Brand Launch</h3><p>Minimal premium branding with bold headline.</p></div></article>
+        <article class="work-card"><div class="work-art d"><span class="tag">Social</span>Gym Transformation</div><div class="work-body"><h3>Gym Transformation Reel Cover</h3><p>Designed for reels + story thumbnails.</p></div></article>
+        <article class="work-card"><div class="work-art e"><span class="tag">Flyer</span>Open House</div><div class="work-body"><h3>Real Estate Open House</h3><p>Property highlights + location CTA.</p></div></article>
+        <article class="work-card"><div class="work-art f"><span class="tag">Poster</span>Salon Seasonal</div><div class="work-body"><h3>Salon Seasonal Campaign</h3><p>Soft gradient accents + clean pricing.</p></div></article>
+      </div>
+    </div>
+    <p class="car-foot reveal d3"><span class="hint">Swipe on mobile. Replace placeholders with real images anytime.</span></p>
+  </div>
+</section>
+
+<!-- ============== TRUSTED ============== -->
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">Social proof</span>
+      <h2>Trusted by teams that care about brand.</h2>
+      <p class="section-lede">Placeholder logos &amp; testimonials for now — we'll replace them with your real client proof anytime.</p>
+    </div>
+
+    <!-- Logos infinite marquee -->
+    <div class="marquee-wrap logos-marquee reveal d1" style="--marquee-dur:28s;">
+      <div class="marquee-track">
+        <!-- set 1 -->
+        <div class="logo-chip">Nova Retail</div>
+        <div class="logo-chip">Bright Dental</div>
+        <div class="logo-chip">Saffron Foods</div>
+        <div class="logo-chip">Urban Studio</div>
+        <div class="logo-chip">Peak Fitness</div>
+        <div class="logo-chip">BlueOrbit</div>
+        <div class="logo-chip">Crafty Co.</div>
+        <div class="logo-chip">Horizon Auto</div>
+        <div class="logo-chip">Maple Clinic</div>
+        <div class="logo-chip">Zest Bakery</div>
+        <!-- set 2 (duplicate for seamless loop) -->
+        <div class="logo-chip">Nova Retail</div>
+        <div class="logo-chip">Bright Dental</div>
+        <div class="logo-chip">Saffron Foods</div>
+        <div class="logo-chip">Urban Studio</div>
+        <div class="logo-chip">Peak Fitness</div>
+        <div class="logo-chip">BlueOrbit</div>
+        <div class="logo-chip">Crafty Co.</div>
+        <div class="logo-chip">Horizon Auto</div>
+        <div class="logo-chip">Maple Clinic</div>
+        <div class="logo-chip">Zest Bakery</div>
+      </div>
+    </div>
+
+    <!-- Testimonials infinite marquee -->
+    <div class="marquee-wrap testimonials-marquee reveal d2" style="--marquee-dur:38s;">
+      <div class="marquee-track">
+        <!-- set 1 -->
+        <div class="quote"><p>"Within two weeks, we started getting consistent inquiries. The reporting was clear and the creatives looked premium."</p><div class="by">Aarav Mehta · Local Retail Owner</div></div>
+        <div class="quote"><p>"They treated our brand like a product — structured content, fast turnaround, and smarter ad optimizations."</p><div class="by">Neha Kulkarni · Founder, D2C Startup</div></div>
+        <div class="quote"><p>"Our visibility improved massively. The best part was the consistency — weekly posts and performance check-ins."</p><div class="by">Rohit Sharma · Service Business</div></div>
+        <div class="quote"><p>"We finally had creatives that looked like a real brand — not random posts. It made ads convert better too."</p><div class="by">Priya Nair · Clinic Manager</div></div>
+        <div class="quote"><p>"The WhatsApp leads started flowing within the first week. Simple, clear, and actually effective."</p><div class="by">Karan Patel · Restaurant Owner</div></div>
+        <div class="quote"><p>"Seenly made our gym look like a premium brand overnight. Enrolments picked up the very next month."</p><div class="by">Sunita Rao · Fitness Studio Owner</div></div>
+        <!-- set 2 (duplicate for seamless loop) -->
+        <div class="quote"><p>"Within two weeks, we started getting consistent inquiries. The reporting was clear and the creatives looked premium."</p><div class="by">Aarav Mehta · Local Retail Owner</div></div>
+        <div class="quote"><p>"They treated our brand like a product — structured content, fast turnaround, and smarter ad optimizations."</p><div class="by">Neha Kulkarni · Founder, D2C Startup</div></div>
+        <div class="quote"><p>"Our visibility improved massively. The best part was the consistency — weekly posts and performance check-ins."</p><div class="by">Rohit Sharma · Service Business</div></div>
+        <div class="quote"><p>"We finally had creatives that looked like a real brand — not random posts. It made ads convert better too."</p><div class="by">Priya Nair · Clinic Manager</div></div>
+        <div class="quote"><p>"The WhatsApp leads started flowing within the first week. Simple, clear, and actually effective."</p><div class="by">Karan Patel · Restaurant Owner</div></div>
+        <div class="quote"><p>"Seenly made our gym look like a premium brand overnight. Enrolments picked up the very next month."</p><div class="by">Sunita Rao · Fitness Studio Owner</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FAQ ============== -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">FAQ</span>
+      <h2>Everything you're wondering — answered.</h2>
+      <p class="section-lede">Clear expectations = better outcomes.</p>
+    </div>
+
+    <div class="faq">
+      <details class="reveal d1"><summary>Can I upgrade plans anytime?</summary><div class="answer">Yes. Move between Starter, Growth, and Premium at any monthly cycle — we'll prorate and adjust the delivery cadence immediately.</div></details>
+      <details class="reveal d2"><summary>Is ad spend included?</summary><div class="answer">No. Plans cover creative, campaigns, and management. Ad budget is billed directly to the platform under your account so spend is transparent.</div></details>
+      <details class="reveal d3"><summary>How many posts per month?</summary><div class="answer">Starter delivers ~4 posts/month, Growth ~12 posts/month (graphics + carousels), and Premium ~20 posts/month including reels.</div></details>
+      <details class="reveal d4"><summary>Is this a subscription?</summary><div class="answer">Yes. Month-to-month, cancel anytime. We invoice on the same day each month so planning stays predictable.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FINAL CTA ============== -->
+<section id="cta" class="section">
+  <div class="container">
+    <div class="cta reveal">
+      <span class="section-eyebrow">Ready when you are</span>
+      <h2>Ready to Grow Your Brand?</h2>
+      <p class="section-lede" style="margin: 0 auto 24px;">Start with the Growth plan, toggle add-ons, and message us to get set up.</p>
+      <div class="cta-actions">
+        <a href="#pricing" class="btn btn-primary btn-lg">Start Subscription <svg class="arrow-icon"><use href="#i-arrow-right"/></svg></a>
+        <a href="https://wa.me/917200477366" class="btn btn-ghost btn-lg"><svg><use href="#i-msg"/></svg> WhatsApp Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SERVICE MODAL ============== -->
+<div class="svc-overlay" id="svcOverlay"></div>
+<div class="svc-sheet" id="svcSheet" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle">
+  <div class="svc-sheet-handle"></div>
+  <div class="svc-sheet-inner">
+    <div class="svc-sheet-header">
+      <div style="display:flex;align-items:center;gap:14px;flex:1;">
+        <div class="svc-sheet-icon" id="svcModalIcon"><svg id="svcModalIconSvg"><use href="#i-target"/></svg></div>
+        <div>
+          <div style="font-size:12px;color:var(--accent-text);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:4px;">Included in your plan</div>
+          <h2 id="svcModalTitle">Service Name</h2>
+        </div>
+      </div>
+      <button class="svc-sheet-close" id="svcSheetClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p class="sheet-desc" id="svcModalDesc">Description here.</p>
+    <div class="svc-sheet-perks">
+      <div class="perks-label">What you get</div>
+      <ul id="svcModalPerks"></ul>
+    </div>
+    <button class="svc-wa-btn" id="svcWaBtn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.556 4.112 1.528 5.836L0 24l6.344-1.508A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.375l-.36-.213-3.767.895.954-3.668-.234-.376A9.818 9.818 0 0 1 12 2.182c5.42 0 9.818 4.398 9.818 9.818 0 5.421-4.398 9.818-9.818 9.818z"/></svg>
+      Get this service on WhatsApp
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="container foot">
+    <div>
+      <div class="brand" style="margin-bottom:14px;">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="brand-text"><strong>Seenly</strong><span>Make you known</span></div>
+      </div>
+      <p>Performance ads, content systems, and premium design — packaged into clear subscription plans.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p class="wa">WhatsApp: <strong>+91 72004 77366</strong></p>
+      <button class="btn btn-ghost" id="copyBtn" style="margin-top:8px;"><svg><use href="#i-copy"/></svg> Copy number</button>
+    </div>
+  </div>
+  <div class="container copy">© 2026 Seenly. All rights reserved.</div>
+</footer>
+
+<script>
+  // ============== THEME TOGGLE ==============
+  (function () {
+    var root = document.documentElement;
+    var saved = localStorage.getItem('seenly-theme');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+    var btn = document.getElementById('themeToggle');
+    var icon = document.getElementById('themeIcon');
+    var label = document.getElementById('themeLabel');
+    function sync() {
+      var t = root.getAttribute('data-theme');
+      // button shows what you'll switch TO
+      var use = icon.querySelector('use');
+      use.setAttribute('href', t === 'dark' ? '#i-sun' : '#i-moon');
+      label.textContent = t === 'dark' ? 'Light' : 'Dark';
+    }
+    sync();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('seenly-theme', next);
+      sync();
+    });
+  })();
+
+  // ============== SCROLL REVEAL ==============
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (e) { e.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+
+  // ============== CAROUSEL ==============
+  function setupCarousel(viewportId, prevId, nextId, dotsId) {
+    var vp = document.getElementById(viewportId);
+    var prev = document.getElementById(prevId);
+    var next = document.getElementById(nextId);
+    var dots = dotsId ? document.getElementById(dotsId) : null;
+    if (!vp) return;
+
+    function step() {
+      var card = vp.querySelector('.service, .work-card');
+      if (!card) return 320;
+      var gap = 16;
+      return card.getBoundingClientRect().width + gap;
+    }
+    function update() {
+      var max = vp.scrollWidth - vp.clientWidth - 2;
+      prev.disabled = vp.scrollLeft <= 2;
+      next.disabled = vp.scrollLeft >= max;
+      if (dots) {
+        var pages = Math.max(1, Math.ceil(vp.scrollWidth / vp.clientWidth));
+        var current = Math.round(vp.scrollLeft / vp.clientWidth);
+        if (dots.children.length !== pages) {
+          dots.innerHTML = '';
+          for (var i = 0; i < pages; i++) {
+            var s = document.createElement('span');
+            dots.appendChild(s);
+          }
+        }
+        Array.from(dots.children).forEach(function (s, i) {
+          s.classList.toggle('active', i === current);
+        });
+      }
+    }
+    prev.addEventListener('click', function () { vp.scrollBy({ left: -step() * 2, behavior: 'smooth' }); });
+    next.addEventListener('click', function () { vp.scrollBy({ left: step() * 2, behavior: 'smooth' }); });
+    vp.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    // Auto-advance (pauses on hover)
+    var paused = false;
+    vp.addEventListener('mouseenter', function () { paused = true; });
+    vp.addEventListener('mouseleave', function () { paused = false; });
+    vp.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+    setInterval(function () {
+      if (paused) return;
+      var max = vp.scrollWidth - vp.clientWidth - 2;
+      if (vp.scrollLeft >= max) {
+        vp.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        vp.scrollBy({ left: step(), behavior: 'smooth' });
+      }
+    }, 4500);
+  }
+  setupCarousel('svcViewport', 'svcPrev', 'svcNext', 'svcDots');
+  setupCarousel('workViewport', 'workPrev', 'workNext', null);
+
+  // ============== COPY NUMBER ==============
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var b = this;
+    navigator.clipboard.writeText('+917200477366').then(function () {
+      var orig = b.innerHTML;
+      b.innerHTML = '<svg><use href="#i-check"/></svg> Copied!';
+      setTimeout(function () { b.innerHTML = orig; }, 1500);
+    }).catch(function () {});
+  });
+
+  // ============== INTERACTIVE PRICING & ADD-ONS ==============
+  (function () {
+    var selectedPlan = 'growth';
+    var prices = {
+      starter: 15000,
+      growth: 30000,
+      premium: 50000
+    };
+    var addons = {
+      poster: false,
+      posts: false
+    };
+
+    var estimateVal = document.getElementById('estimateVal');
+    var estimateMeta = document.getElementById('estimateMeta');
+    var addonPoster = document.getElementById('addonPoster');
+    var addonPosts = document.getElementById('addonPosts');
+
+    function updateEstimate() {
+      var total = prices[selectedPlan];
+      if (addons.posts) total += 2000;
+
+      // Update total display
+      if (estimateVal) {
+        estimateVal.innerHTML = '₹' + total.toLocaleString('en-IN') + ' <small>/ month</small>';
+      }
+
+      // Update meta text
+      if (estimateMeta) {
+        var metaText = 'Poster/brochure: ' + (addons.poster ? 'Yes (+₹250/design)' : 'Optional');
+        estimateMeta.textContent = metaText;
+      }
+    }
+
+    // Add-on click handlers
+    if (addonPoster) {
+      addonPoster.addEventListener('click', function () {
+        addons.poster = !addons.poster;
+        this.classList.toggle('addon-tile--on', addons.poster);
+        updateEstimate();
+      });
+    }
+
+    if (addonPosts) {
+      addonPosts.addEventListener('click', function () {
+        addons.posts = !addons.posts;
+        this.classList.toggle('addon-tile--on', addons.posts);
+        updateEstimate();
+      });
+    }
+
+    // Plan selection handlers
+    var planButtons = document.querySelectorAll('.select-plan');
+    planButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectedPlan = this.getAttribute('data-plan');
+        
+        // Remove active class from other plans and add to selected plan
+        document.querySelectorAll('.plan').forEach(function (planEl) {
+          planEl.classList.remove('popular');
+          // Remove ribbon if we select starter or premium, or re-add to growth
+          var ribbon = planEl.querySelector('.ribbon');
+          if (ribbon) ribbon.style.display = 'none';
+        });
+
+        var activePlanEl = document.getElementById('plan-' + selectedPlan);
+        if (activePlanEl) {
+          activePlanEl.classList.add('popular');
+          var ribbon = activePlanEl.querySelector('.ribbon');
+          if (ribbon) ribbon.style.display = 'block';
+        }
+
+        updateEstimate();
+
+        // Smooth scroll to CTA contact form
+        var ctaEl = document.getElementById('cta');
+        if (ctaEl) {
+          ctaEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Make initial estimate check
+    updateEstimate();
+  })();
+
+  // ============== DOWNLOAD PORTFOLIO ==============
+  (function () {
+    var btn = document.getElementById('downloadPortfolio');
+    if (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var orig = this.innerHTML;
+        this.innerHTML = '<svg><use href="#i-check"/></svg> Downloading...';
+        var self = this;
+        setTimeout(function () {
+          alert('Demo Portfolio downloaded! (This is a mockup action - replace with your real PDF link anytime).');
+          self.innerHTML = orig;
+        }, 800);
+      });
+    }
+  })();
+
+  // ============== SERVICES CARD STAGGER ANIMATION ==============
+  (function () {
+    var track = document.getElementById('svcTrack');
+    var viewport = document.getElementById('svcViewport');
+    if (!track || !viewport) return;
+    var animated = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && !animated) {
+          animated = true;
+          track.classList.add('animated');
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0.1 });
+    io.observe(viewport);
+  })();
+
+  // ============== SERVICE MODAL ==============
+  (function () {
+    var WA_NUMBER = '917200477366';
+    var services = {
+      'lead-gen': {
+        icon: '#i-target',
+        title: 'Lead Generation Ads',
+        desc: 'High-intent campaigns crafted to generate measurable inquiries — not just vanity clicks. We build, test, and optimise ad sets continuously so your cost-per-lead keeps falling.',
+        perks: ['Campaign setup + tracking pixels', 'A/B ad creative testing', 'Weekly lead quality optimisation', 'Monthly performance report', 'WhatsApp / form lead routing']
+      },
+      'brand-visibility': {
+        icon: '#i-megaphone',
+        title: 'Brand Visibility Campaigns',
+        desc: 'Build consistent top-of-mind recall with always-on creative and placement strategies tuned for your category and location.',
+        perks: ['Awareness campaign strategy', 'Multi-platform placement (Meta + Google)', 'Creative refresh every 2 weeks', 'Reach & frequency reporting', 'Competitor benchmarking']
+      },
+      'social-content': {
+        icon: '#i-calendar',
+        title: 'Social Media Content & Posting',
+        desc: 'Weekly content systems designed to look premium, stay on-brand, and publish on time — so you never go dark on your audience.',
+        perks: ['Content calendar planning', 'Branded graphic design per post', 'Caption & hashtag copywriting', 'Scheduled publishing', 'Story & reel covers']
+      },
+      'poster-design': {
+        icon: '#i-image',
+        title: 'Poster & Brochure Design',
+        desc: 'Print-ready and digital-ready designs engineered for clarity, trust, and conversion — from offer posters to full multi-page brochures.',
+        perks: ['High-res print-ready files', 'Offer posters & festival specials', 'Brochure / catalogue layouts', '2 revision rounds per design', 'WhatsApp & social-ready formats']
+      },
+      'smm': {
+        icon: '#i-trending',
+        title: 'Social Media Marketing',
+        desc: 'Data-driven social strategy to grow your visibility, generate leads, and build local trust across the platforms your audience uses most.',
+        perks: ['Campaign setup + tracking', 'Weekly optimisation', 'Lead quality focus (not just clicks)', 'Simple monthly reporting', 'Platform-specific strategy']
+      },
+      'facebook': {
+        icon: '#i-facebook',
+        title: 'Facebook Advertising',
+        desc: 'Targeted Facebook ads using location, interest, and lookalike signals to drive real inquiries from people already likely to buy.',
+        perks: ['Custom audience building', 'Interest + lookalike targeting', 'Lead form & messenger campaigns', 'Ad creative production', 'Cost-per-lead optimisation']
+      },
+      'instagram': {
+        icon: '#i-instagram',
+        title: 'Instagram Marketing',
+        desc: 'Reels-first content strategy combined with performance campaigns that turn followers into actual paying customers.',
+        perks: ['Reel scripting + cover design', 'Story campaign setup', 'Branded feed aesthetics', 'Influencer outreach support', 'Shopping tag integration']
+      },
+      'linkedin': {
+        icon: '#i-linkedin',
+        title: 'LinkedIn Marketing',
+        desc: 'B2B positioning, profile optimisation, and authoritative content to help you reach decision-makers and build credibility.',
+        perks: ['Profile & company page optimisation', 'Thought-leadership content', 'LinkedIn ad campaigns', 'Connection & outreach strategy', 'Lead gen form setup']
+      },
+      'youtube': {
+        icon: '#i-youtube',
+        title: 'YouTube Marketing',
+        desc: 'YouTube SEO and ad campaigns aligned with the algorithm to grow organic traffic and paid awareness simultaneously.',
+        perks: ['Channel SEO optimisation', 'Thumbnail & title strategy', 'YouTube pre-roll ad setup', 'Video description + tags', 'Monthly watch-time reporting']
+      },
+      'twitter': {
+        icon: '#i-twitter',
+        title: 'X (Twitter) Marketing',
+        desc: 'Real-time content and campaigns to build your presence, join conversations, and grow a community that trusts your brand.',
+        perks: ['Content calendar & scheduling', 'Trending hashtag strategy', 'Promoted tweet campaigns', 'Community engagement replies', 'Follower growth tracking']
+      },
+      'gmb': {
+        icon: '#i-map-pin',
+        title: 'Google Business Profile (GMB)',
+        desc: 'Local SEO done right — we optimise your profile, manage reviews, and keep your listing active so you win nearby searches.',
+        perks: ['Full GMB profile optimisation', 'Weekly photo + post updates', 'Review response management', 'Q&A setup', 'Local keyword targeting']
+      }
+    };
+
+    var overlay = document.getElementById('svcOverlay');
+    var sheet   = document.getElementById('svcSheet');
+    var closeBtn = document.getElementById('svcSheetClose');
+    var modalIcon = document.getElementById('svcModalIconSvg');
+    var modalTitle = document.getElementById('svcModalTitle');
+    var modalDesc  = document.getElementById('svcModalDesc');
+    var modalPerks = document.getElementById('svcModalPerks');
+    var waBtn = document.getElementById('svcWaBtn');
+    var currentSvc = null;
+
+    function openModal(svcKey) {
+      var svc = services[svcKey];
+      if (!svc) return;
+      currentSvc = svcKey;
+      // populate
+      modalIcon.setAttribute('href', svc.icon);
+      modalTitle.textContent = svc.title;
+      modalDesc.textContent = svc.desc;
+      modalPerks.innerHTML = '';
+      svc.perks.forEach(function (p) {
+        var li = document.createElement('li');
+        li.textContent = p;
+        modalPerks.appendChild(li);
+      });
+      // WA button
+      waBtn.onclick = function () {
+        var msg = encodeURIComponent('Hi! I am interested in your ' + svc.title + ' service. Can we discuss?');
+        window.open('https://wa.me/' + WA_NUMBER + '?text=' + msg, '_blank');
+      };
+      // open
+      overlay.classList.add('open');
+      sheet.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+      sheet.classList.remove('open');
+      document.body.style.overflow = '';
+      currentSvc = null;
+    }
+
+    // Wire up each "See how it works" button
+    document.querySelectorAll('.svc-how-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal(this.getAttribute('data-svc'));
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', closeModal);
+
+    // Close on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Swipe down to close
+    var startY = 0;
+    sheet.addEventListener('touchstart', function (e) { startY = e.touches[0].clientY; }, { passive: true });
+    sheet.addEventListener('touchend', function (e) {
+      if (e.changedTouches[0].clientY - startY > 80) closeModal();
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>
